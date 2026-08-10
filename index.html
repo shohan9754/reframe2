@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Reframe — Upload Method</title>
+<meta name="description" content="ভিডিও আপলোড-রেডি করুন, ব্রাউজারেই। কোয়ালিটি অক্ষুণ্ণ রেখে।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">R</span>
+    <span class="brand-name">REFRAME</span>
+  </div>
+  <div class="topbar-menu">☰</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Upload Method</h1>
+    <p class="hero-sub">Make your video upload-ready in three easy steps.</p>
+  </section>
+
+  <!-- Step indicator -->
+  <div class="step-indicator" id="stepIndicator">
+    <div class="step-node active" data-step="video">
+      <span class="step-circle">1</span><span class="step-label">Video</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-node" data-step="method">
+      <span class="step-circle">2</span><span class="step-label">Method</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-node" data-step="download">
+      <span class="step-circle">3</span><span class="step-label">Download</span>
+    </div>
+  </div>
+
+  <section class="console">
+    <div class="panel">
+
+      <!-- STEP 1: VIDEO -->
+      <div class="stage" id="stageUpload">
+        <div class="step-head">
+          <span class="step-badge">1</span>
+          <div>
+            <p class="step-title">Choose your video</p>
+            <p class="step-desc">Every common video format is supported.</p>
+          </div>
+        </div>
+
+        <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" hidden>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="ভিডিও নির্বাচন করুন">
+          <div class="dz-plus">+</div>
+          <p class="dz-title">Select video</p>
+          <p class="dz-sub">or drag and drop your file here</p>
+        </div>
+
+        <p class="privacy-note"><span class="dot"></span> Your video never leaves your device</p>
+      </div>
+
+      <!-- STEP 2: METHOD -->
+      <div class="stage hidden" id="stageMethod">
+        <button class="btn-back" id="changeVideoBtn">← Change video</button>
+
+        <div class="file-card">
+          <video class="file-thumb" id="previewVideo" muted playsinline></video>
+          <div class="file-meta">
+            <p class="file-name" id="srcName">—</p>
+            <p class="file-sub" id="srcMeta">—</p>
+          </div>
+        </div>
+
+        <div class="step-head">
+          <span class="step-badge">2</span>
+          <div>
+            <p class="step-title">How should we process it?</p>
+            <p class="step-desc">Strips phone-camera metadata so platforms don't re-compress it.</p>
+          </div>
+        </div>
+
+        <div class="method-card is-active">
+          <div class="method-radio"></div>
+          <div class="method-body">
+            <p class="method-title">Hybrid Method</p>
+            <p class="method-sub">Container &amp; metadata rewrite — no quality loss, no re-encode</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="startBtn">Render with Hybrid Method →</button>
+      </div>
+
+      <!-- STEP 3: PROCESSING -->
+      <div class="stage hidden" id="stageRender">
+        <div class="processing-wrap">
+          <div class="spinner"></div>
+          <p class="processing-tag" id="processingTag">PROCESSING LOCALLY</p>
+          <p class="processing-title">Processing video</p>
+          <p class="processing-sub">Keep this tab open until your video is ready.</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-pct" id="progressPct">0%</p>
+          <p class="processing-caption">Hybrid Method · <span id="renderFileName">—</span></p>
+        </div>
+      </div>
+
+      <!-- STEP 4: DONE -->
+      <div class="stage hidden" id="stageDone">
+        <div class="done-wrap">
+          <div class="done-icon">✓</div>
+          <p class="done-tag">RENDER COMPLETE</p>
+          <p class="done-title">Your video is ready</p>
+          <p class="done-sub">Hybrid Method finished successfully.</p>
+
+          <div class="file-card result-card">
+            <div class="file-meta">
+              <p class="file-name" id="doneName">—</p>
+              <p class="file-sub" id="doneMeta">—</p>
+            </div>
+            <span class="ready-badge">Ready</span>
+          </div>
+
+          <a class="btn-primary" id="downloadBtn" download="reframe-output.mp4">Download video ↓</a>
+          <button class="btn-ghost" id="restartBtn">↻ Process another video</button>
+        </div>
+      </div>
+
+      <!-- ERROR -->
+      <div class="stage hidden" id="stageError">
+        <div class="done-wrap">
+          <div class="done-icon err">!</div>
+          <p class="done-title">Something went wrong</p>
+          <p class="err-msg" id="errMsg">এই ভিডিওটি প্রসেস করা যায়নি।</p>
+          <button class="btn-primary" id="retryBtn">আবার চেষ্টা করুন</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <p class="engine-status" id="engineStatus">
+    <span class="status-dot" id="engineDot"></span> ইঞ্জিন লোড হচ্ছে না
+  </p>
+</main>
+
+<footer class="site-footer">
+  <p>Reframe — ওপেন-সোর্স FFmpeg.wasm দিয়ে তৈরি। কোনো ভিডিও সার্ভারে সংরক্ষিত হয় না।</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
